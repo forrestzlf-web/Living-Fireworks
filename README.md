@@ -1,6 +1,6 @@
 # Living Fireworks
 
-## Introduction
+## 1. Introduction
 
 When I first learned about cellular automata and the Game of Life in class, I thought they would fit well with fireworks. A Game of Life pattern grows, splits and dies by itself, a bit like a firework in the sky.
 
@@ -12,7 +12,7 @@ The sound controls each burst in two ways:
 
 I wanted it to look nice but different from normal fireworks, because the shape is never planned. It comes from the rules.
 
-## Background
+## 2. Background
 
 The Game of Life was made by John Conway and became well known through Gardner (1970). The idea of cellular automata goes back to von Neumann (1966), and Wolfram (2002) showed how simple rules can make very complex patterns. Shiffman (2024) was useful for how to code a grid and update it step by step.
 
@@ -22,9 +22,9 @@ For the sound, I used RMS for loudness (Lerch, 2012) and the spectral centroid f
 
 What I added: the Game of Life usually just runs by itself forever. Here it becomes a firework. Each burst is started by a person's sound and has a start, a short life and an end. The sound sets the size, life and colour, but not the shape, so the same clap never gives the same firework twice.
 
-## Implementation
+## 3. Implementation
 
-### System Architecture
+### 3.1 System Architecture
 
 Everything is in `src/main.py`, split into three classes and two mapping functions:
 - `MicSignal` reads the microphone and gives two numbers (loudness and brightness)
@@ -45,7 +45,7 @@ flowchart LR
     G --> H[Visualisation<br/>pygame dot matrix]
 ```
 
-### Signal Processing
+### 3.2 Signal Processing
 
 I used the microphone instead of a fake signal because it feels more interactive. You clap and the sky answers.
 
@@ -76,7 +76,7 @@ if rocket.energy > 0:
         hue = pitch_to_hue(pitch)
 ```
 
-### Cellular Automata
+### 3.3 Cellular Automata
 
 The grid is a 2D list `self.state` (120 rows x 192 columns). Each cell is:
 - 0 = empty (dead)
@@ -101,7 +101,7 @@ elif s >= 2 and s + 1 < STATES:
 
 I changed the design many times. My first version had sparks moving out with gravity, but it looked like a normal firework made of squares. I also tried an "Amoeba" rule and gliders, but the Game of Life with fading trails looked the most alive. The look also changed from 8 pixel squares, to round dots, to smaller 5 pixel smooth dots. The background was too bright, then too dark, so I wrote `night_colour()` to make it night blue but keep the warm windows.
 
-### Interface Design
+### 3.4 Interface Design
 
 The signal controls three things of each burst:
 - **Loudness → size and life.** `sound_to_size()` gives a radius of 7 to 16 cells. Life is `size * 8` steps, so louder = bigger and longer.
@@ -123,11 +123,13 @@ Louder = bigger feels natural. For colour, people tend to link sounds and colour
 
 So the person controls when, how big, how long and what colour. The Game of Life controls the shape. It is predictable overall but never exactly the same.
 
-## Results
+## 4. Results
+
+The video shows the program running with my laptop microphone. When I clap, a rocket flies up and bursts into Game of Life cells. The cells move around for a few seconds and then fade into the night sky. A soft clap makes a small burst that ends quickly. A loud clap makes a bigger burst that lives longer. The colour changes with the sound, deeper sounds are warmer and sharper sounds are colder.
 
 Video: https://youtu.be/cMYSeMMPxu0
 
-## Reflection
+## 5. Reflection
 
 None of the steps were easy for me. I often had format problems like indentation, and one wrong line could break the program. Signal acquisition and processing took the longest. I asked classmates, read websites and watched a lot of other people's examples and videos before I could work out my idea step by step.
 
@@ -137,14 +139,7 @@ Limitations: my knowledge is still limited. The grid uses plain Python loops, so
 
 With one more week I would improve the interaction and the visuals, for example several bursts at once, auto-measuring how quiet the room is at the start, and better colours. But overall I'm quite happy with this project.
 
-## How to Run
-
-```bash
-pip install -r requirements.txt
-python src/main.py
-```
-
-## References
+## 6. References
 
 Gardner, M. (1970) 'Mathematical Games: The fantastic combinations of John Conway's new solitaire game "life"', *Scientific American*, 223(4), pp. 120–123.
 
@@ -165,3 +160,10 @@ Spence, C. (2011) 'Crossmodal correspondences: A tutorial review', *Attention, P
 von Neumann, J. (1966) *Theory of Self-Reproducing Automata*. Edited by A.W. Burks. Urbana: University of Illinois Press.
 
 Wolfram, S. (2002) *A New Kind of Science*. Champaign, IL: Wolfram Media.
+
+## How to Run
+
+```bash
+pip install -r requirements.txt
+python src/main.py
+```
